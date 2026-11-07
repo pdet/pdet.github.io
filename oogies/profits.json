@@ -1,11 +1,11 @@
 {
   "month": "2026-11",
   "label": "November 2026",
-  "items": 0,
-  "profit_eur": 0,
+  "items": 2,
+  "profit_eur": 12.63,
   "goal_eur": 500,
-  "brl_per_eur": 6.1579,
-  "profit": 0,
+  "brl_per_eur": 6.1449,
+  "profit": 14.1,
   "currency": "USD",
-  "rate": 0.88755
+  "rate": 0.89566
 }

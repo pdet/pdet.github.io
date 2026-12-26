@@ -5,31 +5,33 @@
 # Canonical metric values — single source of truth. Record rows reference these
 # keys via metric fields; the hero, metadata, and llms.txt read them directly.
 # Update metric values here. Avoid YAML aliases: Jekyll coerces numeric strings.
-# Last synced with GitHub, PyPI, DuckDB extensions, and YouTube: 2026-10-03.
+# Last synced with GitHub, PyPI, DuckDB extensions, and YouTube: 2026-12-26.
 # GitHub: /repos/duckdb/{duckdb,ducklake}, /contributors, and /search/issues.
+# Ranks and the contributor count leave out bot accounts: PeterVanHolland (4,548 DuckLake commits, #1 with bots
+# included) and duckdb-bot. That makes 336 of the 338 DuckDB contributors that the API lists.
 # PyPI: https://pypistats.org/api/packages/duckdb/overall?mirrors=false, summed over the last
-# 30 days (2026-09-03..2026-10-02: 55,066,510). /recent last_month (52,153,780) disagrees with it.
-# Extensions: https://extensions.duckdb.org/downloads-last-week.json (ducklake 1,494,382;
-# #1 of the lake formats ahead of iceberg 1,220,529 and delta 1,031,848; #11 overall).
-# DuckLake PR share: 174 / 402 merged between 2025-10-03 and 2026-10-03.
+# 30 days (2026-11-26..2026-12-25: 133,985,360). /recent last_month agrees with it.
+# Extensions: https://extensions.duckdb.org/downloads-last-week.json (ducklake 2,100,752;
+# #1 of the lake formats ahead of iceberg 1,769,346 and delta 1,157,478; #8 overall).
+# DuckLake PR share: 216 / 722 merged between 2025-12-26 and 2026-12-26, bot PRs included in the total.
 metrics:
-    duckdb_stars: "41.8K"
-    duckdb_downloads: "55M+"
-    ducklake_stars: "3,019"
-    duckdb_commits: "5,407"
-    duckdb_prs: "624"
-    duckdb_reviews: "152"
-    ducklake_reviews: "81"
+    duckdb_stars: "44.4K"
+    duckdb_downloads: "133M+"
+    ducklake_stars: "3,471"
+    duckdb_commits: "5,602"
+    duckdb_prs: "630"
+    duckdb_reviews: "158"
+    ducklake_reviews: "84"
     duckdb_rank: "#3"
-    duckdb_contributors: "348"
-    ducklake_commits: "1,685"
-    ducklake_prs: "231"
-    ducklake_pr_share: "43%"
+    duckdb_contributors: "336"
+    ducklake_commits: "2,254"
+    ducklake_prs: "306"
+    ducklake_pr_share: "30%"
     ducklake_rank: "#1"
-    ducklake_downloads: "1.4M+"
-    ducklake_ext_rank: "#11"
-    duckdb_stars_full: "41,800"
-    duckdb_downloads_full: "55 million"
+    ducklake_downloads: "2.1M+"
+    ducklake_ext_rank: "#8"
+    duckdb_stars_full: "44,400"
+    duckdb_downloads_full: "133 million"
 
 sidebar:
     education: True
@@ -66,7 +68,7 @@ hero:
 
 record:
     title: Record
-    note: "Figures from GitHub, PyPI, and the DuckDB extension repository, checked 3 October 2026. PyPI downloads cover the last month; extension downloads cover the last week. Every number links to its source."
+    note: "Figures from GitHub, PyPI, and the DuckDB extension repository, checked 26 December 2026. Ranks leave out bot accounts. PyPI downloads cover the last month; extension downloads cover the last week. Every number links to its source."
     rows:
       - project: "DuckDB"
         role: "Core engine engineer since 2018"
@@ -77,7 +79,7 @@ record:
             link: "https://github.com/duckdb/duckdb/graphs/contributors"
           - metric: duckdb_rank
             contributors: duckdb_contributors
-            label: "contributors by commit count"
+            label: "human contributors by commit count"
             link: "https://github.com/duckdb/duckdb/graphs/contributors"
           - metric: duckdb_prs
             label: "merged PRs"
@@ -95,7 +97,7 @@ record:
         project_link: "https://github.com/duckdb/ducklake"
         stats:
           - metric: ducklake_rank
-            label: "contributor by commit count"
+            label: "human contributor by commit count"
             link: "https://github.com/duckdb/ducklake/graphs/contributors"
           - metric: ducklake_commits
             label: "commits"
@@ -104,8 +106,8 @@ record:
             label: "merged PRs"
             link: "https://github.com/duckdb/ducklake/pulls?q=is%3Apr+is%3Amerged+author%3Apdet"
           - metric: ducklake_pr_share
-            label: "of all merged PRs, 3 Oct 2025 to 3 Oct 2026 (174 of 402)"
-            link: "https://github.com/duckdb/ducklake/pulls?q=is%3Apr+is%3Amerged+merged%3A2025-10-03..2026-10-03+author%3Apdet"
+            label: "of all merged PRs, 26 Dec 2025 to 26 Dec 2026 (216 of 722)"
+            link: "https://github.com/duckdb/ducklake/pulls?q=is%3Apr+is%3Amerged+merged%3A2025-12-26..2026-12-26+author%3Apdet"
         contexts:
           - metric: ducklake_stars
             text: "stars"
@@ -126,7 +128,7 @@ record:
             link: "https://github.com/duckdb/duckdb/pulls?q=is%3Apr+reviewed-by%3Apdet+-author%3Apdet"
           - metric: ducklake_reviews
             label: "external PRs reviewed in DuckLake"
-            link: "https://github.com/duckdb/ducklake/pulls?q=is%3Apr+reviewed-by%3Apdet+-author%3Apdet"
+            link: "https://github.com/duckdb/ducklake/pulls?q=is%3Apr+reviewed-by%3Apdet+-author%3Apdet+-author%3APeterVanHolland"
 
       - project: "CSV engine"
         role: "Designed and built DuckDB's parser"
@@ -144,7 +146,7 @@ systems:
     intro: ""
     items:
       - title: DuckLake
-        description: "A data lake and catalog format built on SQL and Parquet. I led it from pre-production 0.1 to 1.0, co-writing the <a href=\"https://ducklake.select/docs/stable/specification/introduction\" target=\"_blank\" rel=\"noopener noreferrer\">format specification</a> since 0.1 and managing its releases."
+        description: "A data lake and catalog format built on SQL and Parquet. I led it from pre-production 0.1 through 1.0 and <a href=\"https://ducklake.select/2026/10/21/ducklake-11/\" target=\"_blank\" rel=\"noopener noreferrer\">1.1</a>, co-writing the <a href=\"https://ducklake.select/docs/stable/specification/introduction\" target=\"_blank\" rel=\"noopener noreferrer\">format specification</a> since 0.1 and managing its releases."
         link: "https://ducklake.select"
         source_link: "https://github.com/duckdb/ducklake"
 
@@ -159,7 +161,7 @@ systems:
         source_link: "https://github.com/duckdb/duckdb/pulls?q=is%3Apr+is%3Amerged+author%3Apdet+arrow"
 
       - title: Async I/O
-        description: "Read-ahead infrastructure in DuckDB's I/O layer that overlaps fetching with compute."
+        description: "Read-ahead infrastructure in DuckDB's I/O layer that overlaps fetching with compute. It shipped in <a href=\"https://duckdb.org/2026/10/21/announcing-duckdb-200.html\" target=\"_blank\" rel=\"noopener noreferrer\">DuckDB 2.0</a> for Parquet and CSV files."
         link: "https://duckdb.org/2026/07/31/asynchronous-io"
         source_link: "https://github.com/duckdb/duckdb/pulls?q=is%3Apr+is%3Amerged+author%3Apdet+async"
 
@@ -247,6 +249,12 @@ writing:
     title: Writing
     note: "More on the <a href='https://duckdb.org/blog' target='_blank' rel='noopener noreferrer'>DuckDB blog</a> and <a href='https://ducklake.select' target='_blank' rel='noopener noreferrer'>ducklake.select</a>."
     items:
+      - title: "What's New in DuckLake 1.1"
+        link: "https://ducklake.select/2026/10/21/ducklake-11/"
+        venue: "DuckLake Blog"
+        kind: "post"
+        date: 2026
+
       - title: "Asynchronous I/O in DuckDB: Work, Thread, Work"
         link: "https://duckdb.org/2026/07/31/asynchronous-io"
         venue: "DuckDB Blog"
@@ -279,28 +287,35 @@ writing:
 
 talks:
     title: Talks
-    note: "I have also spoken at FOSDEM, DuckCon, PyData Eindhoven, J on the Beach, and Data Hackers (Portuguese). View counts checked 3 October 2026."
+    note: "I have also spoken at FOSDEM, DuckCon, PyData Eindhoven, J on the Beach, and Data Hackers (Portuguese). View counts checked 26 December 2026."
     items:
+      - title: "DuckLake 1.1 Solves the Absurd Complexity of Data Lakes at AI Scale"
+        link: "https://www.youtube.com/watch?v=udq3cBHj9k8"
+        video_id: "udq3cBHj9k8"
+        venue: "The New Stack Podcast"
+        date: 2026
+        views: "7.5K+"
+
       - title: "DuckLake: The Lakehouse That's Just SQL and Parquet"
         link: "https://www.youtube.com/watch?v=wEKbbY5tPtI"
         video_id: "wEKbbY5tPtI"
         venue: "Talk Python to Me · Episode 562"
         date: 2026
-        views: "2K+"
+        views: "2.6K+"
 
       - title: "DuckLake v1.0: Developer Discussion"
         link: "https://www.youtube.com/watch?v=7Su0aVzbb-U"
         video_id: "7Su0aVzbb-U"
         venue: "DuckDB"
         date: 2026
-        views: "4.2K+"
+        views: "4.7K+"
 
       - title: "Efficient CSV Parsing: On the Complexity of Simple Things"
         link: "https://www.youtube.com/watch?v=YrqSp8m7fmk"
         video_id: "YrqSp8m7fmk"
         venue: "DSDSD"
         date: 2024
-        views: "2.4K+"
+        views: "2.6K+"
 
       - title: "DuckDB: Bringing Analytical SQL Directly to Your Python Shell"
         link: "https://www.youtube.com/watch?v=egN4TwVyJss"
